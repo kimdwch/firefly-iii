@@ -187,7 +187,7 @@ trait RequestInformation
     {
         return Validator::make($data, [
             'email'    => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:16|secure_password|confirmed',
+            'password' => 'required|string|secure_password|confirmed',
         ]);
     }
 }

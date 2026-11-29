@@ -63,7 +63,7 @@
         const verify   = form.querySelector('[name="verify_password"]');
         const errors   = [];
 
-        if (password.length < 16) {
+        if (password.length === 0) {
             errors.push(passwordLengthError);
         }
         if (password !== confirm) {

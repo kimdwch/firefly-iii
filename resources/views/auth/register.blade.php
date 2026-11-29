@@ -39,11 +39,11 @@
                 </div>
                 <div class="input-group mb-2">
                     <input type="password" autocomplete="new-password" required class="form-control"
-                           placeholder="{{ trans('form.password') }}" minlength="16" name="password"/>
+                           placeholder="{{ trans('form.password') }}" name="password"/>
                     <div class="input-group-text"> <em class="bi bi-lock"></em> </div>
                 </div>
                 <div class="input-group mb-2">
-                    <input type="password" autocomplete="new-password" minlength="16" required class="form-control"
+                    <input type="password" autocomplete="new-password" required class="form-control"
                            placeholder="{{ trans('form.password_confirmation') }}" name="password_confirmation"/>
                     <div class="input-group-text"> <em class="bi bi-lock"></em> </div>
                 </div>
@@ -84,7 +84,7 @@
 @section('scripts')
     <script nonce="{{ $JS_NONCE }}">
         var route = '{{ route('register') }}';
-        var passwordLengthError = '{{ blade_escape_js((string)trans('validation.min.string', ['attribute' => 'password', 'min' => 16])) }}';
+        var passwordLengthError = '{{ blade_escape_js((string)trans('validation.required', ['attribute' => 'password'])) }}';
         var passwordMatchError = '{{ blade_escape_js(trans('validation.confirmed', ['attribute' => 'password'])) }}';
         var waitForVerify = '{{ blade_escape_js(trans('validation.verifying_password')) }}';
         var needSecurePassword = '{{ blade_escape_js(trans('validation.secure_password')) }}';
